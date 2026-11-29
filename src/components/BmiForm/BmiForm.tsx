@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
-import PropTypes from 'prop-types';
 import '../App/App.css';
+import { BmiFormValues } from '../../types';
 
-const initialValues = {
+interface BmiFormProps {
+	change: (values: BmiFormValues) => void;
+}
+
+const initialValues: BmiFormValues = {
 	weight: '',
 	height: '',
 	date: ''
 }
 
-const BmiForm = ({ change }) => {
-	const [state, setState] = useState(initialValues);
+const BmiForm: React.FC<BmiFormProps> = ({ change }) => {
+	const [state, setState] = useState<BmiFormValues>(initialValues);
 
-	const handleChange = e => {
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		let { value, name } = e.target;
-		if (value > 999) {
-			value = 999;
+		if (Number(value) > 999) {
+			value = '999';
 		}
 		const date = new Date().toLocaleString().split(',')[0];
 		setState({
@@ -73,10 +77,6 @@ const BmiForm = ({ change }) => {
 			</div>
 		</>
 	);
-};
-
-BmiForm.propTypes = {
-	change: PropTypes.func.isRequired
 };
 
 export default BmiForm;

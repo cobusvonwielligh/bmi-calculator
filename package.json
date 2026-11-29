@@ -4,14 +4,19 @@
   "private": true,
   "homepage": "http://GermaVinsmoke.github.io/bmi-calculator",
   "dependencies": {
+    "@types/chart.js": "2.8.10",
     "@types/jest": "24.0.20",
+    "@types/node": "12.12.6",
+    "@types/react": "16.9.11",
+    "@types/react-dom": "16.9.3",
+    "@types/uuid": "3.4.6",
     "chart.js": "2.9.1",
     "materialize-css": "1.0.0",
-    "prop-types": "15.7.2",
     "react": "16.11.0",
     "react-chartjs-2": "2.8.0",
     "react-dom": "16.11.0",
     "react-scripts": "3.1.1",
+    "typescript": "3.5.3",
     "uuid": "3.3.3"
   },
   "scripts": {
@@ -27,8 +32,9 @@
   },
   "jest": {
     "collectCoverageFrom": [
-      "src/**/*.{js,jsx}",
-      "!src/index.js"
+      "src/**/*.{ts,tsx}",
+      "!src/index.tsx",
+      "!src/**/*.d.ts"
     ]
   },
   "eslintConfig": {
@@ -47,6 +53,9 @@
     ]
   },
   "devDependencies": {
+    "@types/cheerio": "0.22.13",
+    "@types/enzyme": "3.10.3",
+    "@types/enzyme-adapter-react-16": "1.0.5",
     "codecov.io": "^0.1.6",
     "coveralls": "^3.0.11",
     "cypress": "^3.8.3",

@@ -1,7 +1,15 @@
 import React from 'react';
-import PropTypes from 'prop-types';
 
-const Info = ({ weight, height, id, date, bmi, deleteCard }) => {
+interface InfoProps {
+  weight: string;
+  height: string;
+  id: string;
+  date: string;
+  bmi: string;
+  deleteCard: (id: string) => void;
+}
+
+const Info: React.FC<InfoProps> = ({ weight, height, id, date, bmi, deleteCard }) => {
   const handleDelete = () => {
     deleteCard(id);
   };
@@ -26,15 +34,6 @@ const Info = ({ weight, height, id, date, bmi, deleteCard }) => {
       </div>
     </div>
   );
-};
-
-Info.propTypes = {
-  weight: PropTypes.string,
-  height: PropTypes.string,
-  id: PropTypes.string,
-  date: PropTypes.string,
-  bmi: PropTypes.string,
-  deleteCard: PropTypes.func
 };
 
 export default Info;

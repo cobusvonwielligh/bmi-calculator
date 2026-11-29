@@ -1,9 +1,9 @@
 import React from "react";
-import { shallow } from "enzyme";
+import { shallow, ShallowWrapper } from "enzyme";
 import BmiForm from "./BmiForm";
 
 describe("BmiForm Component", () => {
-  let wrapper;
+  let wrapper: ShallowWrapper;
   const prop = {
     change: jest.fn()
   };
