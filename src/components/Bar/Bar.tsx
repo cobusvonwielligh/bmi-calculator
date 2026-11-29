@@ -1,10 +1,17 @@
 import React from 'react';
 import { Line } from 'react-chartjs-2';
-import PropTypes from 'prop-types';
+import { ChartData, ChartOptions } from 'chart.js';
 
-const Bar = ({ labelData, bmiData }) => {
-  const data = canvas => {
-    const ctx = canvas.getContext('2d');
+interface BarProps {
+  labelData?: string[];
+  bmiData?: string[];
+}
+
+const Bar: React.FC<BarProps> = ({ labelData, bmiData }) => {
+  const data = (canvas: HTMLElement): ChartData => {
+    const ctx = (canvas as HTMLCanvasElement).getContext(
+      '2d'
+    ) as CanvasRenderingContext2D;
     const gradient = ctx.createLinearGradient(63, 81, 181, 700);
     gradient.addColorStop(0, '#929dd9');
     gradient.addColorStop(1, '#172b4d');
@@ -14,7 +21,7 @@ const Bar = ({ labelData, bmiData }) => {
       datasets: [
         {
           label: 'BMI',
-          data: bmiData,
+          data: bmiData && bmiData.map(Number),
           backgroundColor: gradient,
           borderColor: '#3F51B5',
           pointRadius: 6,
@@ -26,7 +33,7 @@ const Bar = ({ labelData, bmiData }) => {
     };
   };
 
-  const options = {
+  const options: ChartOptions = {
     responsive: true,
     scales: {
       xAxes: [
@@ -78,11 +85,6 @@ const Bar = ({ labelData, bmiData }) => {
       <Line data={data} options={options} />
     </>
   );
-};
-
-Bar.propTypes = {
-  labelData: PropTypes.array,
-  bmiData: PropTypes.array
 };
 
 export default Bar;

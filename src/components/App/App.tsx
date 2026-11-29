@@ -6,31 +6,40 @@ import BmiForm from '../BmiForm/BmiForm';
 import Info from '../Info/Info';
 import Bar from '../Bar/Bar';
 import { getData, storeData } from '../../helpers/localStorage';
+import { BmiEntry, BmiFormValues } from '../../types';
 
-const App = () => {
-  const initialState = () => getData('data') || [];
-  const [state, setState] = useState(initialState);
-  const [data, setData] = useState({});
+interface ChartData {
+  date?: string[];
+  bmi?: string[];
+}
+
+const App: React.FC = () => {
+  const initialState = () => getData<BmiEntry[]>('data') || [];
+  const [state, setState] = useState<BmiEntry[]>(initialState);
+  const [data, setData] = useState<ChartData>({});
 
   useEffect(() => {
     storeData('data', state);
     const date = state.map(obj => obj.date);
     const bmi = state.map(obj => obj.bmi);
-    let newData = { date, bmi };
+    let newData: ChartData = { date, bmi };
     setData(newData);
   }, [state]);
 
-  const handleChange = val => {
-    let heightInM = val.height / 100;
-    val.bmi = (val.weight / (heightInM * heightInM)).toFixed(2);
-    val.id = uuidv4();
-    let newVal = [...state, val];
+  const handleChange = (val: BmiFormValues) => {
+    let heightInM = Number(val.height) / 100;
+    const entry: BmiEntry = {
+      ...val,
+      bmi: (Number(val.weight) / (heightInM * heightInM)).toFixed(2),
+      id: uuidv4()
+    };
+    let newVal = [...state, entry];
     let len = newVal.length;
     if (len > 7) newVal = newVal.slice(1, len);
     setState(newVal);
   };
 
-  const handleDelete = id => {
+  const handleDelete = (id: string) => {
     storeData('lastState', state);
     let newState = state.filter(i => {
       return i.id !== id;
@@ -39,7 +48,7 @@ const App = () => {
   };
 
   const handleUndo = () => {
-    setState(getData('lastState'));
+    setState(getData<BmiEntry[]>('lastState') || []);
   };
 
   return (

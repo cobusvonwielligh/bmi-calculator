@@ -1,5 +1,5 @@
 import React from "react";
-import { mount } from "enzyme";
+import { mount, ReactWrapper } from "enzyme";
 import Bar from "./Bar";
 
 jest.mock("react-chartjs-2", () => ({
@@ -7,7 +7,7 @@ jest.mock("react-chartjs-2", () => ({
 }));
 
 describe("Bar component", () => {
-  let wrapper;
+  let wrapper: ReactWrapper;
   const prop = {
     labelData: ["27/10/2019"],
     bmiData: ["16.14"]

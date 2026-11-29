@@ -1,9 +1,9 @@
 import React from "react";
-import { shallow } from "enzyme";
+import { shallow, ShallowWrapper } from "enzyme";
 import Info from "./Info";
 
 describe("Info Component", () => {
-  let wrapper;
+  let wrapper: ShallowWrapper;
   const props = {
     weight: "50",
     height: "176",

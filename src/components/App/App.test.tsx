@@ -1,9 +1,9 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { shallow, ShallowWrapper } from 'enzyme';
 import App from './App';
 
 describe('App Component', () => {
-  let wrapper;
+  let wrapper: ShallowWrapper;
   beforeEach(() => {
     wrapper = shallow(<App />);
   });
