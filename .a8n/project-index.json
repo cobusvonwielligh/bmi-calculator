@@ -1,0 +1,672 @@
+{
+  "version": 4,
+  "engine": "typescript:5.8.3",
+  "scope": "git",
+  "options": {
+    "baseUrl": "",
+    "paths": {}
+  },
+  "conventions": {
+    "version": 1,
+    "files": 11,
+    "sourceRoot": {
+      "value": "src",
+      "count": 8,
+      "total": 11,
+      "confidence": "medium",
+      "counts": {
+        "src": 8,
+        "cypress": 3
+      }
+    },
+    "naming": {
+      "case": {
+        "value": "pascal",
+        "count": 4,
+        "total": 6,
+        "confidence": "medium",
+        "counts": {
+          "pascal": 4,
+          "camel": 2
+        }
+      },
+      "suffixes": []
+    },
+    "layout": {
+      "value": "layer",
+      "count": 1,
+      "total": 1,
+      "confidence": "low",
+      "counts": {
+        "layer": 1
+      },
+      "featureDirs": []
+    },
+    "dto": {
+      "value": null,
+      "count": 0,
+      "total": 0,
+      "confidence": "none",
+      "counts": {},
+      "examples": []
+    },
+    "specs": {
+      "suffix": {
+        "value": ".test",
+        "count": 4,
+        "total": 5,
+        "confidence": "high",
+        "counts": {
+          ".test": 4,
+          ".spec": 1
+        }
+      },
+      "placement": {
+        "value": "colocated",
+        "count": 4,
+        "total": 4,
+        "confidence": "high",
+        "counts": {
+          "colocated": 4
+        }
+      },
+      "directory": {
+        "value": null,
+        "count": 0,
+        "total": 0,
+        "confidence": "none",
+        "counts": {}
+      },
+      "count": 5,
+      "runner": null
+    },
+    "imports": {
+      "relativeExtension": {
+        "value": "none",
+        "count": 11,
+        "total": 11,
+        "confidence": "high",
+        "counts": {
+          "none": 11
+        }
+      },
+      "aliases": []
+    },
+    "classSuffixes": {
+      "total": 0,
+      "counts": []
+    },
+    "modules": []
+  },
+  "files": [
+    {
+      "path": "cypress/plugins/index.js",
+      "hash": "fd6c39fb258b1460d2a26d6738c95a2f940492d6b12fc774a2d0b36f86d984eb",
+      "architecture": {
+        "roles": [],
+        "imports": [],
+        "stores": []
+      },
+      "script": true,
+      "dependencies": [],
+      "key": "387749847b19d0d2c83644de2a3963e6069b03c97b762aab9cf2c746d197fd35",
+      "symbols": [],
+      "reexports": [],
+      "links": [],
+      "api": "47f07f74df745687bb375c1791b13aa41b89136cb1d5242cf43ca33df7d214d4"
+    },
+    {
+      "path": "cypress/support/commands.js",
+      "hash": "8d9de790167d95f291338a8626b5a88906f9c8c00fd7b1a9419a6f903862ae4a",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "command",
+            "evidence": "path",
+            "confidence": "candidate"
+          }
+        ],
+        "imports": [],
+        "stores": []
+      },
+      "script": true,
+      "dependencies": [],
+      "key": "abef99f0ad138a0a7b108a72d917195bc3c16e277788366f51d37e2ed96f797f",
+      "symbols": [],
+      "reexports": [],
+      "links": [],
+      "api": "47f07f74df745687bb375c1791b13aa41b89136cb1d5242cf43ca33df7d214d4"
+    },
+    {
+      "path": "cypress/support/index.js",
+      "hash": "d186036d790efe3f6db36ff0b659eb06897baf108a32f9a05c040eacd5671e22",
+      "architecture": {
+        "roles": [],
+        "imports": [
+          {
+            "module": "./commands",
+            "names": []
+          }
+        ],
+        "stores": []
+      },
+      "dependencies": [
+        "cypress/support/commands.js"
+      ],
+      "key": "18fea3713127191011d4ffb557f4577eb102330f4915befacd6b6ec56b1be5e0",
+      "symbols": [],
+      "reexports": [],
+      "links": [],
+      "api": "47f07f74df745687bb375c1791b13aa41b89136cb1d5242cf43ca33df7d214d4"
+    },
+    {
+      "path": "src/components/App/App.tsx",
+      "hash": "5ee69a24239a3efd707639c542563419828a6656a9a92bf5be643de62293424c",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "component",
+            "evidence": "path",
+            "confidence": "candidate"
+          },
+          {
+            "family": "frontend",
+            "pattern": "react:useState",
+            "evidence": "imported-api",
+            "confidence": "syntax"
+          },
+          {
+            "family": "frontend",
+            "pattern": "react:useState",
+            "evidence": "imported-api",
+            "confidence": "syntax"
+          },
+          {
+            "family": "frontend",
+            "pattern": "react:useEffect",
+            "evidence": "imported-api",
+            "confidence": "syntax"
+          }
+        ],
+        "imports": [
+          {
+            "module": "./App.css",
+            "names": []
+          },
+          {
+            "module": "../BmiForm/BmiForm",
+            "names": [
+              "BmiForm"
+            ]
+          },
+          {
+            "module": "../Info/Info",
+            "names": [
+              "Info"
+            ]
+          },
+          {
+            "module": "../Bar/Bar",
+            "names": [
+              "Bar"
+            ]
+          },
+          {
+            "module": "../../helpers/localStorage",
+            "names": [
+              "getData",
+              "storeData"
+            ]
+          },
+          {
+            "module": "../../types",
+            "names": [
+              "BmiEntry",
+              "BmiFormValues"
+            ]
+          }
+        ],
+        "stores": []
+      },
+      "dependencies": [
+        "src/components/BmiForm/BmiForm.tsx",
+        "src/components/Info/Info.tsx",
+        "src/components/Bar/Bar.tsx",
+        "src/helpers/localStorage.ts",
+        "src/types.ts"
+      ],
+      "key": "36626f8c903b46d38fad8ab568811f1c99ad23d1c23ace21fc9c3f94a56c4603",
+      "symbols": [
+        {
+          "name": "App",
+          "kind": "function",
+          "parameters": [],
+          "returns": "inferred",
+          "returnsText": "any",
+          "async": false,
+          "default": true
+        }
+      ],
+      "reexports": [],
+      "links": [
+        {
+          "from": "App",
+          "kind": "call",
+          "file": "src/helpers/localStorage.ts",
+          "to": "getData"
+        },
+        {
+          "from": "App",
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiEntry"
+        },
+        {
+          "from": "App",
+          "kind": "type",
+          "file": "src/components/App/App.tsx",
+          "to": "ChartData"
+        },
+        {
+          "from": "App",
+          "kind": "call",
+          "file": "src/helpers/localStorage.ts",
+          "to": "storeData"
+        },
+        {
+          "from": "App",
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiFormValues"
+        },
+        {
+          "kind": "call",
+          "file": "src/helpers/localStorage.ts",
+          "to": "getData"
+        },
+        {
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiEntry"
+        },
+        {
+          "kind": "type",
+          "file": "src/components/App/App.tsx",
+          "to": "ChartData"
+        },
+        {
+          "kind": "call",
+          "file": "src/helpers/localStorage.ts",
+          "to": "storeData"
+        },
+        {
+          "kind": "call",
+          "file": "src/components/App/App.tsx",
+          "to": "App"
+        },
+        {
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiFormValues"
+        }
+      ],
+      "api": "fe5fc974882ff2125e246d480cc418f70ae06fff8e926d23c8e09f8f1ecbddf4"
+    },
+    {
+      "path": "src/components/Bar/Bar.tsx",
+      "hash": "8ee4da34b4f68f0eeabffedd199b5544aee0ece5ec60111f583a76a35dcb5ede",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "component",
+            "evidence": "path",
+            "confidence": "candidate"
+          }
+        ],
+        "imports": [],
+        "stores": []
+      },
+      "dependencies": [],
+      "key": "f1f7ed7f72953fbb629d310a1b11b8b77287f3f806434692e676b915f18a6d1e",
+      "symbols": [
+        {
+          "name": "Bar",
+          "kind": "function",
+          "parameters": [
+            {
+              "name": "destructured",
+              "type": "inferred",
+              "optional": false,
+              "typeText": "{ labelData: any; bmiData: any; }"
+            }
+          ],
+          "returns": "inferred",
+          "returnsText": "any",
+          "async": false,
+          "default": true
+        }
+      ],
+      "reexports": [],
+      "links": [],
+      "api": "46184ed6e7eea5c4322ce1bada1cf6e8da13f311482c9708e976d21ded434964"
+    },
+    {
+      "path": "src/components/BmiForm/BmiForm.tsx",
+      "hash": "f6974e9795a4d1f2b4bf7ad5a52ad57082cd223abcab32cf35417d40b3b4bae5",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "component",
+            "evidence": "path",
+            "confidence": "candidate"
+          },
+          {
+            "family": "frontend",
+            "pattern": "react:useState",
+            "evidence": "imported-api",
+            "confidence": "syntax"
+          }
+        ],
+        "imports": [
+          {
+            "module": "../App/App.css",
+            "names": []
+          },
+          {
+            "module": "../../types",
+            "names": [
+              "BmiFormValues"
+            ]
+          }
+        ],
+        "stores": []
+      },
+      "dependencies": [
+        "src/types.ts"
+      ],
+      "key": "ca3d3127603746adcc4c98a710a181282caa4e9fc1edf5b8b4e09903c1e3623f",
+      "symbols": [
+        {
+          "name": "BmiForm",
+          "kind": "function",
+          "parameters": [
+            {
+              "name": "destructured",
+              "type": "inferred",
+              "optional": false,
+              "typeText": "{ change: any; }"
+            }
+          ],
+          "returns": "inferred",
+          "returnsText": "any",
+          "async": false,
+          "default": true
+        }
+      ],
+      "reexports": [],
+      "links": [
+        {
+          "from": "BmiForm",
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiFormValues"
+        },
+        {
+          "kind": "type",
+          "file": "src/types.ts",
+          "to": "BmiFormValues"
+        },
+        {
+          "kind": "call",
+          "file": "src/components/BmiForm/BmiForm.tsx",
+          "to": "BmiForm"
+        }
+      ],
+      "api": "bda73b55d894f950cbebe3d76d5a8249381191b348f11484c559ae0e2af669c1"
+    },
+    {
+      "path": "src/components/Info/Info.tsx",
+      "hash": "3d408270e2d4ae39985610c5d0197142844f3cb1693e93aecc2b18d0e9697bfc",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "component",
+            "evidence": "path",
+            "confidence": "candidate"
+          }
+        ],
+        "imports": [],
+        "stores": []
+      },
+      "dependencies": [],
+      "key": "e04f23397f44aa7eae38061b6fad9894ab87274bf86d3771da19715125701da4",
+      "symbols": [
+        {
+          "name": "Info",
+          "kind": "function",
+          "parameters": [
+            {
+              "name": "destructured",
+              "type": "inferred",
+              "optional": false,
+              "typeText": "{ weight: any; height: any; id: any; date: any; bmi: any; deleteCard: any; }"
+            }
+          ],
+          "returns": "inferred",
+          "returnsText": "any",
+          "async": false,
+          "default": true
+        }
+      ],
+      "reexports": [],
+      "links": [
+        {
+          "kind": "call",
+          "file": "src/components/Info/Info.tsx",
+          "to": "Info"
+        }
+      ],
+      "api": "cd30a62d8e1f73f85a6b7d374be0dbdb24f08ff31920589c24a85c4b3aef92a1"
+    },
+    {
+      "path": "src/helpers/localStorage.ts",
+      "hash": "732b4f1a483fc341a34a99ba0864e020e1f3dc3d7dc8b64022699e71b911aae4",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "utility",
+            "evidence": "path",
+            "confidence": "candidate"
+          }
+        ],
+        "imports": [],
+        "stores": []
+      },
+      "dependencies": [],
+      "key": "f568f66e855025004252b9695a5e886a0a90c5f0372610f1206148eee6027dc3",
+      "symbols": [
+        {
+          "name": "getData",
+          "kind": "function",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            }
+          ],
+          "returns": "structured",
+          "returnsText": "T | null | undefined",
+          "returnsFile": "src/helpers/localStorage.ts",
+          "async": false
+        },
+        {
+          "name": "storeData",
+          "kind": "function",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "item",
+              "type": "T",
+              "optional": false,
+              "typeText": "T",
+              "typeFile": "src/helpers/localStorage.ts"
+            }
+          ],
+          "returns": "void",
+          "returnsText": "void",
+          "async": false
+        }
+      ],
+      "reexports": [],
+      "links": [],
+      "api": "bce7b7be22f1b8ec64d3dcbe73c93ae84ab4324914c638547b44401de71b711a"
+    },
+    {
+      "path": "src/index.tsx",
+      "hash": "39d85ed0de7212d71bc4e3f6bd77cc98b4ff92cefa65f559a1f95f2200a0772b",
+      "architecture": {
+        "roles": [],
+        "imports": [
+          {
+            "module": "./index.css",
+            "names": []
+          },
+          {
+            "module": "./components/App/App",
+            "names": [
+              "App"
+            ]
+          }
+        ],
+        "stores": []
+      },
+      "dependencies": [
+        "src/components/App/App.tsx"
+      ],
+      "key": "2748e78c8a83ea37419ebbe50dd6110d4f6765f219f60b26ea3e8a5ed4e0274c",
+      "symbols": [],
+      "reexports": [],
+      "links": [],
+      "api": "47f07f74df745687bb375c1791b13aa41b89136cb1d5242cf43ca33df7d214d4"
+    },
+    {
+      "path": "src/setupTests.ts",
+      "hash": "1fd3ae7edc1beb49857de6c29c5034d22a8366443c76afbc713d87b233cffe45",
+      "architecture": {
+        "roles": [],
+        "imports": [],
+        "stores": []
+      },
+      "dependencies": [],
+      "key": "85751bd79c314de8ab67afb91aa7548ddc7d3c749cff814c7fda516e5338d30a",
+      "symbols": [],
+      "reexports": [],
+      "links": [],
+      "api": "47f07f74df745687bb375c1791b13aa41b89136cb1d5242cf43ca33df7d214d4"
+    },
+    {
+      "path": "src/types.ts",
+      "hash": "8891274e6a767853569bac7984706b79cdfc07eb3dec9caed67e7826d93fbe74",
+      "architecture": {
+        "roles": [
+          {
+            "family": "architecture",
+            "pattern": "dto",
+            "evidence": "path",
+            "confidence": "candidate"
+          }
+        ],
+        "imports": [],
+        "stores": []
+      },
+      "dependencies": [],
+      "key": "21af634b1c6743556bc0dbf93eb63190b88b5ea9badce1d54b0dfd56411e4a73",
+      "symbols": [
+        {
+          "name": "BmiEntry",
+          "kind": "type",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "bmi",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "weight",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            }
+          ]
+        },
+        {
+          "name": "BmiFormValues",
+          "kind": "type",
+          "fields": [
+            {
+              "name": "weight",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "optional": false,
+              "typeText": "string"
+            }
+          ]
+        }
+      ],
+      "reexports": [],
+      "links": [
+        {
+          "from": "BmiEntry",
+          "kind": "extends",
+          "file": "src/types.ts",
+          "to": "BmiFormValues"
+        }
+      ],
+      "api": "34b31f705fddc372beae294e5e4a73a38bf98b8ac00c2b9c2a81571ea3c3d634"
+    }
+  ],
+  "limited": false
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "selected": "workflow.json",
+  "profile": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-5",
+    "teamSize": 1,
+    "rounds": 1
+  },
+  "features": {},
+  "target": {
+    "mode": "auto",
+    "language": "typescript",
+    "adapter": "react",
+    "technologies": [],
+    "systemPrompt": "use project naming conventions, follow exactly same syntax for generated code."
+  }
+}
